@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubernetes-demo-api
+  labels:
+    app: kubernetes-demo-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kubernetes-demo-api
+  template:
+    metadata:
+      labels:
+        app: kubernetes-demo-api
+    spec:
+      containers:
+        - name: kubernetes-demo-api
+          image: choosensingh/kubernetes-demo-api:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+# The deployment.yaml file defines a Kubernetes Deployment for the kubernetes-demo-api application.
+# It specifies the image to use, the ports to expose, environment variables, resource requests and limits,
+# and readiness and liveness probes to monitor the health of the application.
+# In simple terms, this file tells Kubernetes how to run the application,
+# how many copies (replicas) to run, and how to check if the application is healthy and ready to serve traffic.

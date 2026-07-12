@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: node-api
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run dev
+
+# Explanation of the compose file:
+# The api service is built from the Dockerfile in the current directory (context: .) and is named node-api.
+# It maps port 3000 on the host to port 3000 in the container,
+# sets the NODE_ENV environment variable to production, and mounts two volumes:
+# 1. The current directory (.) on the host is mounted to /app in the container, allowing for live code updates.
+# 2. The /app/node_modules directory in the container is mounted as a volume to prevent it from being overwritten by the host's node_modules directory.
+#  At last, it runs the command npm run dev to start the application in development mode.
+
+# The rationale behind 2 volumes is to ensure that the node_modules directory inside the container is not overwritten
+#  by the host's node_modules directory. if not defined specially then the node_modules directory inside the container will be overwritten by the host's node_modules directory,
+# which can lead to issues with dependencies and cause the application to fail.

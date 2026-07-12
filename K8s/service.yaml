@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubernetes-demo-api-service
+  labels:
+    app: kubernetes-demo-api
+spec:
+  selector:
+    app: kubernetes-demo-api
+  ports:
+    - protocol: TCP
+      port: 3000 # Service port
+      targetPort: 3000 # Container port
+  type: NodePort # change to LoadBalancer if running in cloud
+
+
+# The service.yaml file defines a Kubernetes Service for the kubernetes-demo-api application.
+# It specifies the selector to match the pods created by the deployment, the ports to expose,
+# and the type of service (NodePort in this case, which exposes the service on a port on each node).
+# In simple terms, this file tells Kubernetes how to expose the application to the outside world,
+# allowing other services or users to access it via the specified port.
